@@ -797,6 +797,26 @@ the hard rules; what you need to know:
         <h3>Two things to know before you update to 7.6</h3>
         <p>A required or strict scan with incomplete coverage now fails where it used to pass. An agent can no longer add a hook to <code>.claude/settings.json</code> itself. macOS is unverified in CI.</p>
       </div>
+      <div class="card">
+        <div class="num">[leaving the box]</div>
+        <h3>The gates stop what leaves the box</h3>
+        <p>Since 7.7.0, the agent gates refuse GitHub actions that skip review: every <code>gh pr merge</code> and the merge API, <code>gh secret</code> and <code>gh variable set</code>, <code>gh workflow run</code> and dispatches, and <code>gh auth token</code>. They also refuse a bare <code>git push</code> or a <code>HEAD</code> push that lands on <code>main</code>, <code>git worktree remove --force</code>, and refused commands hidden behind more shell carriers.</p>
+      </div>
+      <div class="card">
+        <div class="num">[nested agents]</div>
+        <h3>No agent starts another with approvals off</h3>
+        <p>Since 7.7.0, the gates refuse Codex <code>--approve-for-me</code> (a model, not a person, approves), OpenCode <code>--auto</code>, agents started through herdr or T3 Code, and MCP tools that start or steer another agent.</p>
+      </div>
+      <div class="card">
+        <div class="num">[agent config]</div>
+        <h3>kit reads what other programs put in your agent</h3>
+        <p>Since 7.7.0, <code>kit agent-audit</code> and <code>kit check</code> read enabled user-level Claude Code and Codex plugins, Codex config with approvals or the sandbox off, Claude Desktop MCP servers, Cline auto-approve, T3 Code's runtime mode and <code>t3.json</code>, Codex hooks trusted by something other than kit, and skill folders kit does not read. New worktrees get the deny floor and the gates. <code>kit run --inject</code> hands vault secrets to one command without writing <code>.env.local</code>.</p>
+      </div>
+      <div class="card">
+        <div class="num">[update]</div>
+        <h3>Things to know before you update to 7.7</h3>
+        <p>Agents can no longer merge, set secrets or run workflows through <code>gh</code>. New warning rows (plugin hooks, foreign Codex trust, unread skill folders) have no accept step yet. <code>kit secrets</code> still writes <code>.env.local</code> in 7.x and says kit 8 will stop by default; <code>--write-env-file</code> keeps it. macOS is unverified in CI.</p>
+      </div>
     </div>
   </section>
 
