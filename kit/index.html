@@ -817,6 +817,26 @@ the hard rules; what you need to know:
         <h3>Things to know before you update to 7.7</h3>
         <p>Agents can no longer merge, set secrets or run workflows through <code>gh</code>. New warning rows (plugin hooks, foreign Codex trust, unread skill folders) have no accept step yet. <code>kit secrets</code> still writes <code>.env.local</code> in 7.x and says kit 8 will stop by default; <code>--write-env-file</code> keeps it. macOS is unverified in CI.</p>
       </div>
+      <div class="card">
+        <div class="num">[crypto]</div>
+        <h3>kit inventories the cryptography a project uses</h3>
+        <p>Since 7.8.0, the <code>kit check</code> row <code>crypto inventory</code> lists the algorithms the project's own source names and flags the broken and quantum-vulnerable ones. <code>kit sbom --cbom</code> writes a CycloneDX 1.6 cryptographic bill of materials beside the library SBOM. A new row checks for a vulnerability disclosure policy.</p>
+      </div>
+      <div class="card">
+        <div class="num">[not read]</div>
+        <h3>kit names what it does not read</h3>
+        <p>Since 7.8.0, <code>kit agent-audit</code> and <code>kit check</code> name the agent files and Gemini CLI command folders kit does not read, instead of staying silent. <code>kit triage mcp</code> reads and pins a server's prompts, resources and MCP skills per file. <code>kit triage skill</code> names native executables and fails a script that tampers with a security control.</p>
+      </div>
+      <div class="card">
+        <div class="num">[workflows]</div>
+        <h3>Outsider text in a workflow is flagged</h3>
+        <p>Since 7.8.0, <code>kit gha-audit</code> flags text an outsider writes where a shell or a coding agent reads it, and a coding agent with approvals off on a trigger an outsider can start. Each row names the workflow line. Findings about the machine are filed once per repository, one action per plugin or file.</p>
+      </div>
+      <div class="card">
+        <div class="num">[update]</div>
+        <h3>Things to know before you update to 7.8</h3>
+        <p><code>gate-bash</code> now refuses commands that turn off or weaken a security control, and blocks a shell command it cannot read in full. <code>kit agent-config</code> also gates the shell commands a Claude Code skill runs while it loads. macOS is unverified in CI.</p>
+      </div>
     </div>
   </section>
 
