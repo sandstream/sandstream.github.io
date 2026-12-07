@@ -817,6 +817,41 @@ the hard rules; what you need to know:
         <h3>Things to know before you update to 7.7</h3>
         <p>Agents can no longer merge, set secrets or run workflows through <code>gh</code>. New warning rows (plugin hooks, foreign Codex trust, unread skill folders) have no accept step yet. <code>kit secrets</code> still writes <code>.env.local</code> in 7.x and says kit 8 will stop by default; <code>--write-env-file</code> keeps it. macOS is unverified in CI.</p>
       </div>
+      <div class="card">
+        <div class="num">[crypto]</div>
+        <h3>kit inventories the cryptography a project uses</h3>
+        <p>Since 7.8.0, the <code>kit check</code> row <code>crypto inventory</code> lists the algorithms the project's own source names and flags the broken and quantum-vulnerable ones. <code>kit sbom --cbom</code> writes a CycloneDX 1.6 cryptographic bill of materials beside the library SBOM. A new row checks for a vulnerability disclosure policy.</p>
+      </div>
+      <div class="card">
+        <div class="num">[not read]</div>
+        <h3>kit names what it does not read</h3>
+        <p>Since 7.8.0, <code>kit agent-audit</code> and <code>kit check</code> name the agent files and Gemini CLI command folders kit does not read, instead of staying silent. <code>kit triage mcp</code> reads and pins a server's prompts, resources and MCP skills per file. <code>kit triage skill</code> names native executables and fails a script that tampers with a security control.</p>
+      </div>
+      <div class="card">
+        <div class="num">[workflows]</div>
+        <h3>Outsider text in a workflow is flagged</h3>
+        <p>Since 7.8.0, <code>kit gha-audit</code> flags text an outsider writes where a shell or a coding agent reads it, and a coding agent with approvals off on a trigger an outsider can start. Each row names the workflow line. Findings about the machine are filed once per repository, one action per plugin or file.</p>
+      </div>
+      <div class="card">
+        <div class="num">[update]</div>
+        <h3>Things to know before you update to 7.8</h3>
+        <p><code>gate-bash</code> now refuses commands that turn off or weaken a security control, and blocks a shell command it cannot read in full. <code>kit agent-config</code> also gates the shell commands a Claude Code skill runs while it loads. macOS is unverified in CI.</p>
+      </div>
+      <div class="card">
+        <div class="num">[plugins]</div>
+        <h3>kit says which agent plugins a project needs</h3>
+        <p>Since 7.9.0, <code>kit agent-plugins</code> names the Claude Code plugins that are on in a project but have nothing to work on there, and the ones in an installed catalog that the project could use. It reads what a reader can check in the repository, such as <code>Package.swift</code>, <code>vercel.json</code> or a <code>stripe</code> dependency. <code>--apply</code> turns the unused ones off in <code>.claude/settings.local.json</code>; kit never turns a plugin on. A plugin kit has no signals for is named as not judged.</p>
+      </div>
+      <div class="card">
+        <div class="num">[precision]</div>
+        <h3>Plugin rows say what kit knows</h3>
+        <p>Since 7.9.0, <code>kit check</code> and <code>kit agent-audit</code> skip a Claude Code plugin the project turns off. A secret-shaped documentation example in a plugin is a warning, not a critical failure, and an instruction finding names when an agent reads the file. <code>kit gha-audit</code> flags a <code>run:</code> step that installs a package without an exact version, and <code>kit triage review</code> counts kit's own false passes.</p>
+      </div>
+      <div class="card">
+        <div class="num">[update]</div>
+        <h3>Things to know before you update to 7.9</h3>
+        <p><code>gate-bash</code> refuses <code>git stash</code> in a repository with more than one worktree, because every worktree shares one stash. <code>kit standards</code> counts the comments that switch a check off and freezes the count per file. <code>kit init</code> pins the installed Node major. CI also runs the whole suite on Node 26. macOS is unverified in CI.</p>
+      </div>
     </div>
   </section>
 
