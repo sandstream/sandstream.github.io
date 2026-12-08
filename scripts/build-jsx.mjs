@@ -27,7 +27,7 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), '..');
-const DIRS = ['.', join('design-system', 'ui_kits', 'portfolio')];
+const DIRS = ['.'];
 const check = process.argv.includes('--check');
 
 function tscCommand() {
