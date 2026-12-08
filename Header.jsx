@@ -6,7 +6,9 @@ function MorphInner() {
   const [step, setStep] = useState(reduce ? 4 : 0);
   useEffect(() => {
     if (reduce) return undefined;
-    const STEP = 750;
+    // Five names in about five seconds: the last name lands at 4.5 s and its
+    // 450 ms fade ends before 5 s, the limit in WCAG 2.2.2 for motion without a pause control.
+    const STEP = 1125;
     const timers = [1,2,3,4].map((i) => setTimeout(() => setStep(i), i * STEP));
     return () => timers.forEach(clearTimeout);
   }, []);
