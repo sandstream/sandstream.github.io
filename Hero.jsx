@@ -8,11 +8,11 @@ function Hero({ lang, onSchedule }) {
         { value: t.heroMetaRight[1].value },
       ]} />
       <div>
-        <h1 className="hero-headline fade-up">
+        <h1 className="hero-headline">
           {hl}<em>{italic}</em>
         </h1>
-        <p className="hero-sub fade-up fade-up-1">{t.heroSub}</p>
-        <div className="hero-cta-row fade-up fade-up-2">
+        <p className="hero-sub">{t.heroSub}</p>
+        <div className="hero-cta-row">
           <button className="btn btn-primary" onClick={onSchedule}>
             {t.heroCta} <span className="btn-arrow">→</span>
           </button>

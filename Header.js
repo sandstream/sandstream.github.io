@@ -1,7 +1,11 @@
 var useState = React.useState, useEffect = React.useEffect;
 function MorphInner() {
-    var _a = useState(0), step = _a[0], setStep = _a[1];
+    // With reduced motion the wordmark shows its final form at once and does not morph.
+    var reduce = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var _a = useState(reduce ? 4 : 0), step = _a[0], setStep = _a[1];
     useEffect(function () {
+        if (reduce)
+            return undefined;
         var STEP = 750;
         var timers = [1, 2, 3, 4].map(function (i) { return setTimeout(function () { return setStep(i); }, i * STEP); });
         return function () { return timers.forEach(clearTimeout); };
@@ -55,7 +59,7 @@ function Header(_a) {
 function MobileBar(_a) {
     var lang = _a.lang, setLang = _a.setLang, menuOpen = _a.menuOpen, onToggle = _a.onToggle, onWordmark = _a.onWordmark;
     return (React.createElement("div", { className: "mobile-bar", role: "banner" },
-        React.createElement(WordmarkMorph, { onClick: onWordmark, style: { fontSize: 22 } }),
+        React.createElement(WordmarkMorph, { onClick: onWordmark, style: { fontSize: "1.375rem" } }),
         React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 10 } },
             React.createElement("button", { className: "lang-btn", style: { margin: 0, padding: "4px 8px" }, onClick: function () { return setLang(lang === "sv" ? "en" : "sv"); } },
                 React.createElement("span", { className: "active-lang" }, lang.toUpperCase()),

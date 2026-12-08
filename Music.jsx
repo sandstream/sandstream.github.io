@@ -8,10 +8,10 @@ function Music({ lang }) {
         <span className="bar"></span>
       </div>
       <div style={{maxWidth: "56ch", marginBottom: 48}}>
-        <h2 style={{fontFamily: "var(--font-display)", fontSize: "clamp(40px,5vw,64px)", lineHeight: 1, letterSpacing: "-.02em", color: "var(--fg)", marginBottom: 16}}>
+        <h2 style={{fontFamily: "var(--font-display)", fontSize: "clamp(2.5rem,5vw,4rem)", lineHeight: 1, letterSpacing: "-.02em", color: "var(--fg)", marginBottom: 16}}>
           {mpre}<em>{mem}</em>
         </h2>
-        <p style={{fontFamily: "var(--font-sans)", fontSize: 17, lineHeight: 1.6, color: "var(--fg-2)"}}>{t.musicSub}</p>
+        <p style={{fontFamily: "var(--font-sans)", fontSize: "1.0625rem", lineHeight: 1.6, color: "var(--fg-2)"}}>{t.musicSub}</p>
       </div>
       <div className="music-grid">
         <div className="music-card">

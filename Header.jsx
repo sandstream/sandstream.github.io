@@ -1,8 +1,11 @@
 const { useState, useEffect } = React;
 
 function MorphInner() {
-  const [step, setStep] = useState(0);
+  // With reduced motion the wordmark shows its final form at once and does not morph.
+  const reduce = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const [step, setStep] = useState(reduce ? 4 : 0);
   useEffect(() => {
+    if (reduce) return undefined;
     const STEP = 750;
     const timers = [1,2,3,4].map((i) => setTimeout(() => setStep(i), i * STEP));
     return () => timers.forEach(clearTimeout);
@@ -65,7 +68,7 @@ function Header({ lang, setLang, active, onNav }) {
 function MobileBar({ lang, setLang, menuOpen, onToggle, onWordmark }) {
   return (
     <div className="mobile-bar" role="banner">
-      <WordmarkMorph onClick={onWordmark} style={{fontSize: 22}} />
+      <WordmarkMorph onClick={onWordmark} style={{fontSize: "1.375rem"}} />
       <div style={{display: "flex", alignItems: "center", gap: 10}}>
         <button className="lang-btn" style={{margin: 0, padding: "4px 8px"}} onClick={() => setLang(lang === "sv" ? "en" : "sv")}>
           <span className="active-lang">{lang.toUpperCase()}</span>
