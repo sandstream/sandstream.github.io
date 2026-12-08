@@ -86,16 +86,16 @@
   /* -----------------------------------------------------------
      TYPE — RAW SCALE (fluid via clamp where appropriate)
      ----------------------------------------------------------- */
-  --fs-xs:   11px;
-  --fs-sm:   13px;
-  --fs-base: 15px;
-  --fs-md:   17px;
-  --fs-lg:   20px;
-  --fs-xl:   28px;
-  --fs-2xl:  40px;
-  --fs-3xl:  56px;
-  --fs-4xl:  80px;
-  --fs-5xl:  clamp(96px, 12vw, 168px);  /* hero display */
+  --fs-xs:   0.6875rem;
+  --fs-sm:   0.8125rem;
+  --fs-base: 0.9375rem;
+  --fs-md:   1.0625rem;
+  --fs-lg:   1.25rem;
+  --fs-xl:   1.75rem;
+  --fs-2xl:  2.5rem;
+  --fs-3xl:  3.5rem;
+  --fs-4xl:  5rem;
+  --fs-5xl:  clamp(6rem, 12vw, 10.5rem);  /* hero display */
 
   --lh-tight:  1.02;
   --lh-snug:   1.15;
