@@ -41,7 +41,6 @@ sandstream.github.io/
 │   └── mark-favicon.svg
 ├── sandstre/
 │   └── index.html         # Easter egg: phonetic name morph animation
-├── design-system/         # Design system source (reference, not deployed)
 └── archive/               # Old Jekyll site + historical sub-paths (djr, ngcs, ica)
 ```
 
@@ -80,5 +79,5 @@ Push to `master` — GitHub Pages serves files as-is (`.nojekyll` disables Jekyl
 
 ## Design system
 
-See `design-system/CLAUDE_CODE_HANDOFF.md` for the full design brief and component mapping.
-Colors and type tokens: `design-system/colors_and_type.css`.
+The design system lives in the sandstream-design skill (repository sandstream/claude-skills),
+not in this repository. The site's own colour and type tokens are in `colors_and_type.css`.
