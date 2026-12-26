@@ -15,9 +15,31 @@ function App() {
         setMenuOpen(false);
         window.open("https://cal.eu/sandstream/quick-chat", "_blank", "noopener,noreferrer");
     }, []);
+    // Screen readers and translators read the language from <html>, not from the text.
+    useEffect(function () { document.documentElement.lang = lang; }, [lang]);
+    // The browser jumps to /#contact in the prerendered page. React then replaces that page,
+    // so the jump has to be made again on the new one.
     useEffect(function () {
-        document.body.style.overflow = menuOpen ? "hidden" : "";
-        return function () { document.body.style.overflow = ""; };
+        var target = window.location.hash && document.getElementById(window.location.hash.slice(1));
+        if (target)
+            target.scrollIntoView({ behavior: "instant" });
+    }, []);
+    useEffect(function () {
+        if (!menuOpen)
+            return undefined;
+        // The menu's button exists only up to 720px, so a wider window must close the menu.
+        var wide = window.matchMedia("(min-width: 721px)");
+        var close = function () { return setMenuOpen(false); };
+        var onKey = function (e) { if (e.key === "Escape")
+            close(); };
+        document.body.style.overflow = "hidden";
+        wide.addEventListener("change", close);
+        window.addEventListener("keydown", onKey);
+        return function () {
+            document.body.style.overflow = "";
+            wide.removeEventListener("change", close);
+            window.removeEventListener("keydown", onKey);
+        };
     }, [menuOpen]);
     useEffect(function () {
         var ids = ["top", "about", "work", "music", "roles", "contact"];
@@ -30,6 +52,10 @@ function App() {
                 if (el && el.offsetTop <= threshold)
                     current = id;
             }
+            // In a tall window the last section never reaches the threshold.
+            var atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+            if (atEnd)
+                current = ids[ids.length - 1];
             setActive(current);
         };
         window.addEventListener("scroll", onScroll, { passive: true });

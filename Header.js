@@ -67,7 +67,7 @@ function MobileBar(_a) {
                 React.createElement("span", { className: "active-lang" }, lang.toUpperCase()),
                 React.createElement("span", null, "\u2192"),
                 React.createElement("span", null, lang === "sv" ? "EN" : "SV")),
-            React.createElement("button", { className: "hamburger" + (menuOpen ? " open" : ""), onClick: onToggle, "aria-label": menuOpen ? "Stäng meny" : "Öppna meny", "aria-expanded": menuOpen },
+            React.createElement("button", { className: "hamburger" + (menuOpen ? " open" : ""), onClick: onToggle, "aria-label": lang === "sv" ? (menuOpen ? "Stäng meny" : "Öppna meny") : (menuOpen ? "Close menu" : "Open menu"), "aria-expanded": menuOpen },
                 React.createElement("span", null),
                 React.createElement("span", null),
                 React.createElement("span", null)))));

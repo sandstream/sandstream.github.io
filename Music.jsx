@@ -26,7 +26,7 @@ function Music({ lang }) {
             <a className="card-link" href="https://www.dieseljohnnyraines.com/" target="_blank" rel="noreferrer">
               dieseljohnnyraines.com <span style={{fontFamily: "var(--font-mono)"}}>↗</span>
             </a>
-            <a className="card-link" href="https://open.spotify.com/artist/1PP98gl7W2oNFOiz96vhX2" target="_blank" rel="noreferrer">
+            <a className="card-link" href="https://open.spotify.com/artist/40hcA934z0PauRMTLicEm3" target="_blank" rel="noreferrer">
               Spotify <span style={{fontFamily: "var(--font-mono)"}}>↗</span>
             </a>
           </div>

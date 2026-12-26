@@ -41,6 +41,7 @@ jobs:
       # guard refused" — both must fail the run loudly rather than pass quietly.
       - name: Sync the version fields
         id: sync
+        shell: bash # with pipefail; the default shell takes tee's exit code and hides a failure
         run: node scripts/sync-kit-version.mjs | tee /tmp/sync.log
 
       - name: Commit if anything changed
