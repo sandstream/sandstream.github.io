@@ -35,7 +35,7 @@ function Music(_a) {
                 React.createElement("div", { className: "music-tag" }, "Pop / Singer-songwriter"),
                 React.createElement("div", { className: "music-name" },
                     "Maja ",
-                    React.createElement("em", null, "Linden")),
+                    React.createElement("em", null, "Lind\u00E9n")),
                 React.createElement("div", { className: "music-desc" }, lang === "sv"
                     ? "Popmusik med singer-songwriter-känsla. Melodier som stannar kvar. Tillgänglig på Spotify och alla stora streamingtjänster."
                     : "Pop project with a singer-songwriter sensibility. Melodies that stay with you. Available on Spotify and all major streaming platforms."),
