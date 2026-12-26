@@ -37,7 +37,7 @@
   "description": "Deterministic, local-first developer environment manager for AI agents and humans. One command from git clone to a working dev environment; multi-vault secrets, per-CLI context lock, cross-harness memory, and a hardware-rooted Ed25519 identity. kit 5 makes it a portable, fail-closed governance layer for the agent loop — hardware-rooted identity with honest degradation, an offline-verified control plane (org-signed policy pull + keyless RFC 9421 credentials), one exec-broker enforcing a signed scope across the CLI gates and MCP runtime, and a traveling profile you can export/import to a fresh host. Strict by default (a check that could not run FAILS the gate — no false green), built on a floor you can prove and frozen, versioned CLI, config, and SDK contracts.",
   "url": "https://www.sandstre.am/kit",
   "downloadUrl": "https://www.npmjs.com/package/sandstream-kit",
-  "softwareVersion": "7.12.0",
+  "softwareVersion": "7.14.0",
   "license": "https://opensource.org/licenses/MIT",
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -406,7 +406,7 @@
     </div>
 
     <div class="pills">
-      <span class="pill accent" id="version-pill">v7.12.0</span>
+      <span class="pill accent" id="version-pill">v7.14.0</span>
       <span class="pill">MIT</span>
       <span class="pill">Node 22+</span>
       <span class="pill">macOS · Linux · Windows</span>
@@ -862,6 +862,21 @@ the hard rules; what you need to know:
         <div class="num">[update]</div>
         <h3>Things to know before you update to 7.10</h3>
         <p>In a Claude Code or Codex session, kit no longer downloads a scanner binary. <code>kit check</code> prints the summary first and lists only what needs attention. kit builds and ships on Node 26. Only a commit that a person signs can lift the test-growth limit. macOS is unverified in CI.</p>
+      </div>
+      <div class="card">
+        <div class="num">[extensions]</div>
+        <h3>Editor extensions and ENISA EU KEV</h3>
+        <p>Since 7.14.0, <code>kit check</code> adds an <code>editor extensions</code> row that checks installed VS Code, Cursor, VSCodium and fork extensions against OSV's full daily list so no extension name leaves the computer. <code>kit scan</code>, <code>kit watch</code>, <code>kit gha-audit</code> and the Go check also read ENISA's EU KEV list alongside CISA KEV; <code>--strict</code> fails when ENISA's list cannot be read. OSV lookups report split or paginated answers as incomplete while still failing on known malicious packages.</p>
+      </div>
+      <div class="card">
+        <div class="num">[waiting]</div>
+        <h3><code>kit waiting</code> and hotspots</h3>
+        <p>Since 7.14.0, <code>kit waiting</code> shows which Claude Code or Codex window is waiting for you, what it asks and how to return to it (enable with <code>kit waiting on</code>). <code>kit standards</code> adds an advisory <code>hotspots</code> row naming the five complex or long files changed most in the last six months.</p>
+      </div>
+      <div class="card">
+        <div class="num">[gates]</div>
+        <h3>MCP shell gating and wrapped commands</h3>
+        <p>Since 7.14.0, <code>gate-mcp</code> applies every rule of <code>gate-bash</code> to shell commands sent through MCP tools, and refuses merging PRs, approving deployments and arming automatic ones through Agentic Crafting Table. <code>gate-bash</code> refuses commands that disable macOS protections or write <code>/etc/sudoers(.d)</code>, keeps refused commands refused inside subshells, blocks, <code>trap</code>, <code>eval</code> and nested <code>sh -c</code>, and fixes two needless stops. macOS is unverified in CI.</p>
       </div>
     </div>
   </section>
