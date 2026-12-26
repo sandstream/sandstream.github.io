@@ -36,12 +36,11 @@ sandstream.github.io/
 ├── Contact.jsx            # Contact section + Footer
 ├── FloatingPill.jsx
 ├── MetaStrip.jsx
-├── assets/
-│   ├── peter-portrait.jpg
-│   └── mark-favicon.svg
-├── sandstre/
-│   └── index.html         # Easter egg: phonetic name morph animation
-└── archive/               # Old Jekyll site + historical sub-paths (djr, ngcs, ica)
+├── kit/ lyssna/ lugn/ vaken/   # One page per product
+├── scripts/               # csp.mjs, build-jsx.mjs, check-site.mjs, sync-kit-version.mjs
+└── assets/
+    ├── peter-portrait.jpg
+    └── mark-favicon.svg
 ```
 
 ## Local dev
@@ -72,6 +71,13 @@ node scripts/csp.mjs --check
 - A new third-party script needs a pinned URL and an `integrity` hash; `csp.mjs` then allows that
   exact URL. A new endpoint that page code fetches goes in `EXTRA_CONNECT` in `csp.mjs`.
 - A `<meta>` policy cannot set `frame-ancestors` or reporting, and GitHub Pages sets no headers.
+
+## One fact, two places
+
+`index.html` holds the Swedish text a second time, for crawlers that run no JavaScript. Change `data.js`
+and `index.html` together. `node scripts/check-site.mjs` fails when the roles, builds or main paragraphs
+differ, when a language lacks a text, when two artists share a Spotify link, or when a local link is dead.
+CI runs it, and `build-jsx.mjs --check`, on every push and pull request (`site-check.yml`).
 
 ## Deploy
 

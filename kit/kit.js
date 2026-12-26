@@ -9,7 +9,7 @@ function copyCmd(btn) {
       btn.classList.remove('copied');
       btn.textContent = 'copy';
     }, 1500);
-  });
+  }).catch(() => { btn.textContent = 'select and copy'; }); // the browser refused clipboard access
 }
 
 // Keep the version pill in sync with the published npm release (no drift).

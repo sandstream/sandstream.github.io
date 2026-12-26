@@ -465,9 +465,14 @@ a { color: inherit; text-decoration: none; }
 .mobile-nav-overlay {
   position: fixed; inset: 0; z-index: 55; background: var(--bg);
   display: flex; flex-direction: column; justify-content: center; padding: 0 32px;
-  transform: translateX(100%); transition: transform 320ms var(--ease-out); pointer-events: none;
+  transform: translateX(100%); pointer-events: none;
+  /* Hidden, not only moved away: otherwise Tab reaches the links of a closed menu. */
+  visibility: hidden; transition: transform 320ms var(--ease-out), visibility 0s 320ms;
 }
-.mobile-nav-overlay.open { transform: translateX(0); pointer-events: all; }
+.mobile-nav-overlay.open {
+  transform: translateX(0); pointer-events: all;
+  visibility: visible; transition: transform 320ms var(--ease-out), visibility 0s;
+}
 .mobile-nav-links { display: flex; flex-direction: column; }
 .mobile-nav-links a {
   font-family: var(--font-display); font-size: clamp(2.25rem, 10vw, 3.25rem);

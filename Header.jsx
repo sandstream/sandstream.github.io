@@ -78,7 +78,7 @@ function MobileBar({ lang, setLang, menuOpen, onToggle, onWordmark }) {
           <span>{lang === "sv" ? "EN" : "SV"}</span>
         </button>
         <button className={"hamburger" + (menuOpen ? " open" : "")} onClick={onToggle}
-          aria-label={menuOpen ? "Stäng meny" : "Öppna meny"} aria-expanded={menuOpen}>
+          aria-label={lang === "sv" ? (menuOpen ? "Stäng meny" : "Öppna meny") : (menuOpen ? "Close menu" : "Open menu")} aria-expanded={menuOpen}>
           <span></span><span></span><span></span>
         </button>
       </div>

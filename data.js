@@ -25,7 +25,7 @@ const T = {
     s01: "om peter",
     aboutHeadline: ["Bygger snabbt. Tänker djupt. ", "Levererar.", ""],
     aboutP1: "Peter förstår affären, inte bara tekniken. Han tar ägarskap från kravsamling och produktstrategi till arkitektur, bygge och lansering. Med 20+ års erfarenhet vet han var teknik skapar värde och var den bara kostar pengar.",
-    aboutP2: "Idag bygger Peter med agentisk AI som primärt verktyg: snabba prototyper, produkter som skalas och automatiseringar som faktiskt går i produktion. Han täcker hela kedjan: från affärskrav och säkerhet till marknadsföring och produktlansering.",
+    aboutP2: "Idag bygger Peter med agentisk AI som primärt verktyg: snabba prototyper, produkter som skalas och automatiseringar som faktiskt går i produktion. Han täcker hela kedjan: från affärskrav och säkerhet till marknadsföring och produktlansering. Han är Claude Code Ambassador för Anthropic och arrangerar Claude Code-meetuperna i Stockholm.",
     stat1l: "År av teknikbyggande",
     stat2l: "Största teamet · Devoteam",
     stat3l: "Idéer → prod, varje gång",
@@ -71,7 +71,7 @@ const T = {
     s01: "about peter",
     aboutHeadline: ["Builds fast. Thinks deep. ", "Ships.", ""],
     aboutP1: "Peter understands the business, not just the technology. He takes ownership from requirements and product strategy through to architecture, build and launch. 20+ years of knowing where technology creates value and where it just costs money.",
-    aboutP2: "Today Peter builds with agentic AI as his primary tool: fast prototypes, products that scale, and automations that actually ship to production. He covers the full chain: from business requirements and security to marketing and go-to-market.",
+    aboutP2: "Today Peter builds with agentic AI as his primary tool: fast prototypes, products that scale, and automations that actually ship to production. He covers the full chain: from business requirements and security to marketing and go-to-market. He is a Claude Code Ambassador for Anthropic and organizes the Claude Code meetups in Stockholm.",
     stat1l: "Years building tech",
     stat2l: "Largest team led · Devoteam",
     stat3l: "Ideas → prod, every time",
@@ -303,7 +303,7 @@ const ROLES = [
   },
   {
     when: "2025–2026", org: "Frontwalker AIDA",
-    title: { sv: "AI-konsult & medgrundare", en: "AI Consultant & Co-founder" },
+    title: { sv: "Vd & medgrundare", en: "CEO & Co-founder" },
     tag: { sv: "Grundade HunterMatcher", en: "Co-founded HunterMatcher" },
     desc: {
       sv: "Peter grundade Frontwalker AIDA AB tillsammans med moderbolaget, ett dedikerat erbjudande för att bygga AI-produkter och AI-tjänster. Byggde HunterMatcher och Lumen som de första leveranserna: ett internt matchningssystem och en plattform för automatiserad stiftelserapportering. Rollen la grunden för den bredare AI-omställningen av hela Frontwalker-koncernen.",
@@ -311,8 +311,8 @@ const ROLES = [
     },
   },
   {
-    when: "2023–2024", org: "Sandstream AB",
-    title: { sv: "Grundare & konsult", en: "Founder & Consultant" },
+    when: "2023 → NU", org: "Sandstream AB",
+    title: { sv: "Interim Management Consultant", en: "Interim Management Consultant" },
     tag: { sv: "Interim · rådgivning", en: "Interim · advisory" },
     desc: {
       sv: "Startade Sandstream AB för att ta uppdrag på egna villkor och testa om djup teknisk kompetens räcker som affärsmodell. Byggde Kjorre och Game Day DJ från noll och tog rollen som grundande tekniker i båda projekten. Det räckte.",
@@ -329,8 +329,8 @@ const ROLES = [
     },
   },
   {
-    when: "2019–2021", org: "Deloitte AB",
-    title: { sv: "CTO Mobiento · Senior Manager", en: "CTO Mobiento · Senior Manager" },
+    when: "2018–2021", org: "Deloitte Digital",
+    title: { sv: "CTO Mobiento / Senior Manager", en: "CTO Mobiento / Senior Manager" },
     tag: { sv: "M&A · Conversational AI", en: "M&A · Conversational AI" },
     desc: {
       sv: "Deloitte förvärvade Mobiento och behövde integrera en produktdriven mobilstudio i en stor konsultstruktur utan att förlora kompetensen. Peter höll CTO-rollen under hela övergången, drev Conversational AI-initiativ och hanterade den tekniska integrationen av förvärvet.",
@@ -339,7 +339,7 @@ const ROLES = [
   },
   {
     when: "2017–2018", org: "SATS ELIXIA",
-    title: { sv: "Nordic Engineering Manager", en: "Nordic Engineering Manager" },
+    title: { sv: "Nordic Digital Engineering Manager", en: "Nordic Digital Engineering Manager" },
     tag: { sv: "Online ↑ 5% → 13%", en: "Online ↑ 5% → 13%" },
     desc: {
       sv: "SATS/ELIXIA hade en digital närvaro som halkat efter: online stod för 5 % av försäljningen. Peter tog ansvaret för hela den nordiska teknikorganisationen och drev en omläggning som tog online-andelen till 13 % inom ett år.",

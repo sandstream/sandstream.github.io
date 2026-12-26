@@ -18,9 +18,30 @@ function App() {
     window.open("https://cal.eu/sandstream/quick-chat", "_blank", "noopener,noreferrer");
   }, []);
 
+  // Screen readers and translators read the language from <html>, not from the text.
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+
+  // The browser jumps to /#contact in the prerendered page. React then replaces that page,
+  // so the jump has to be made again on the new one.
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    const target = window.location.hash && document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: "instant" });
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    // The menu's button exists only up to 720px, so a wider window must close the menu.
+    const wide = window.matchMedia("(min-width: 721px)");
+    const close = () => setMenuOpen(false);
+    const onKey = (e) => { if (e.key === "Escape") close(); };
+    document.body.style.overflow = "hidden";
+    wide.addEventListener("change", close);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      wide.removeEventListener("change", close);
+      window.removeEventListener("keydown", onKey);
+    };
   }, [menuOpen]);
 
   useEffect(() => {
@@ -32,6 +53,9 @@ function App() {
         const el = document.getElementById(id);
         if (el && el.offsetTop <= threshold) current = id;
       }
+      // In a tall window the last section never reaches the threshold.
+      const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      if (atEnd) current = ids[ids.length - 1];
       setActive(current);
     };
     window.addEventListener("scroll", onScroll, { passive: true });

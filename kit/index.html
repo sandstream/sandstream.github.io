@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at/count.js; style-src https://fonts.googleapis.com 'sha256-Ufgmx8UTqsOqE+fp//J1sw0VD3mU5uSI81/1ZakQWlg=' 'unsafe-hashes' 'sha256-EfPqb5Qv15OXbrQ2XyuSD3UM9LLDrUd6GMTSwzAODhE=' 'sha256-MvHg5IhHCbjd4FP8BJTVkGBZPOrIFNhL8dfHLKSZhbM=' 'sha256-NOIvf1CRb2XEfzH3VfG4B/Y63udbPNxuYP8fo1MRekQ=' 'sha256-XR1ifurz0Vc9AJhuBC7MC9JJpcpnAjLsp/7+xgxqJNQ=' 'sha256-dY63+OXyEOdjvG+MZZ0oc7RDqgoGfQ6T0kvCZFmQYOU=' 'sha256-dpd8yfJCMWPr8AcEBnAp5lQvVCkf37RcSr5lAnbF4NQ=' 'sha256-eo6Ox8gZpFCNv6eWxrlsOMs8Tppdgn2DEUwbWZl1ktM=' 'sha256-gWqUsLw1+ocQIJb4l+0SSXKWrVQC4kNeqHoitO/P7g4=' 'sha256-gc5X/ufcVTLcNlULLL8igjlbiyslC3xiOc5mURgjFv4=' 'sha256-i8Q3zG25VdRzR5Wmt7J5V6S7TLS7LpCO9rj+9vys+eo=' 'sha256-jrKdR5YVKPudsexjiP6mwERRlI0n9T4Su4CRfilDqUc=' 'sha256-m5z2VHwY56arEEYdrYdvUgZgL3ClVaDsod4zn+PxHNw=' 'sha256-qwP49SAf9mnMMnbflvPqQjuDyOTZAt8WKx4nSopU8fM=' 'sha256-w5IVo9Txm0hT2m1yQmlND1yLpsp6KItx7WDlZMqaFu8=' 'sha256-wVCiN3mio300XcM4/mEcqpzDGxHRkiH9NmqcZJl/GTw=' 'sha256-x/nnBqosKHkIopoXmZ2s9z8GGKP/nMn4Mgq7q7leP1g='; font-src https://fonts.gstatic.com; img-src 'self' https://sandstream.goatcounter.com; connect-src https://registry.npmjs.org https://sandstream.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at/count.js; style-src https://fonts.googleapis.com 'sha256-ucfAp9EtRR/WRw+iT+wRBc1Qr2OqBLQTJOPR2beFNk8=' 'unsafe-hashes' 'sha256-EfPqb5Qv15OXbrQ2XyuSD3UM9LLDrUd6GMTSwzAODhE=' 'sha256-MvHg5IhHCbjd4FP8BJTVkGBZPOrIFNhL8dfHLKSZhbM=' 'sha256-NOIvf1CRb2XEfzH3VfG4B/Y63udbPNxuYP8fo1MRekQ=' 'sha256-XR1ifurz0Vc9AJhuBC7MC9JJpcpnAjLsp/7+xgxqJNQ=' 'sha256-dY63+OXyEOdjvG+MZZ0oc7RDqgoGfQ6T0kvCZFmQYOU=' 'sha256-dpd8yfJCMWPr8AcEBnAp5lQvVCkf37RcSr5lAnbF4NQ=' 'sha256-eo6Ox8gZpFCNv6eWxrlsOMs8Tppdgn2DEUwbWZl1ktM=' 'sha256-gWqUsLw1+ocQIJb4l+0SSXKWrVQC4kNeqHoitO/P7g4=' 'sha256-gc5X/ufcVTLcNlULLL8igjlbiyslC3xiOc5mURgjFv4=' 'sha256-i8Q3zG25VdRzR5Wmt7J5V6S7TLS7LpCO9rj+9vys+eo=' 'sha256-jrKdR5YVKPudsexjiP6mwERRlI0n9T4Su4CRfilDqUc=' 'sha256-m5z2VHwY56arEEYdrYdvUgZgL3ClVaDsod4zn+PxHNw=' 'sha256-qwP49SAf9mnMMnbflvPqQjuDyOTZAt8WKx4nSopU8fM=' 'sha256-w5IVo9Txm0hT2m1yQmlND1yLpsp6KItx7WDlZMqaFu8=' 'sha256-wVCiN3mio300XcM4/mEcqpzDGxHRkiH9NmqcZJl/GTw=' 'sha256-x/nnBqosKHkIopoXmZ2s9z8GGKP/nMn4Mgq7q7leP1g='; font-src https://fonts.gstatic.com; img-src 'self' https://sandstream.goatcounter.com; connect-src https://registry.npmjs.org https://sandstream.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kit · developer kit. deterministic. local-first.</title>
 <meta name="description" content="One command from git clone to working dev environment — and a portable, fail-closed governance layer for the agent loop. Deterministic, local-first, multi-vault. For AI agents and humans.">
@@ -243,6 +243,7 @@
   .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
   @media (max-width: 720px) { .grid, .grid-3 { grid-template-columns: 1fr; } }
   .card {
+    min-width: 0; /* long commands scroll inside the card instead of widening the page */
     padding: 28px;
     background: var(--bg-2);
     border: 1px solid var(--line);
@@ -583,9 +584,9 @@ $ kit hooks add context-check</pre>
   <section>
     <h2>One audit, one verdict</h2>
     <p>
-      <code>kit review</code> runs the four gates — environment + security
+      <code>kit review</code> runs five gates — environment + security
       (<code>check</code>), a11y and design tokens (<code>design</code>), code standards
-      (<code>standards</code>), and architecture decisions (<code>adr</code>) — and returns
+      (<code>standards</code>), architecture decisions (<code>adr</code>) and agent skills (<code>skill</code>) — and returns
       <strong>one structured report</strong>: <code>{ ok, failed, stages }</code>, exit 1 on
       red. The agent-facing <code>kit_review</code> MCP tool serializes the <em>same</em>
       report from the <em>same</em> core, so the CLI and the agent surface can never
@@ -595,7 +596,7 @@ $ kit hooks add context-check</pre>
     </p>
     <pre class="code"><span class="c"># the one gate an agent runs before it acts — human-readable or structured</span>
 $ kit review
-$ kit review --json   <span class="c"># { ok, failed, stages: check · design · standards · adr }</span></pre>
+$ kit review --json   <span class="c"># { ok, failed, stages: check · design · standards · adr · skill }</span></pre>
   </section>
 
   <section>
@@ -639,19 +640,24 @@ This project uses kit (github.com/sandstream/kit). If `kit` is missing:
     <p>
       <strong>Transparent end state:</strong> you should know exactly what a pasted line turns
       into. When the bootstrap completes, the rules file contains this managed block — visible
-      BEGIN/END markers, idempotent, nothing outside them touched — and a drift test in kit's
-      own CI pins the documented block to what the code actually writes:
+      BEGIN/END markers, idempotent, nothing outside them touched. This is what kit 7.14.0
+      writes in an empty project:
     </p>
     <pre class="code"><span class="c">&lt;!-- BEGIN kit (managed block — edit outside the markers, not inside) --&gt;</span>
 ## kit
-This repo is managed by kit (env, secrets, security gates). Hooks enforce
-the hard rules; what you need to know:
+
+This repo is managed by [kit](https://github.com/sandstream/kit) (env, secrets, security gates). Hooks enforce the hard rules; what you need to know:
+
+- If `kit` is missing (fresh clone/machine): `npm i -g sandstream-kit`, then continue below.
 - Start: `kit check` — on `fail`, run `kit fix`, then re-check.
 - Prior decisions: `kit memory search "&lt;query&gt;"` (cross-session, cross-agent).
-- Secrets: `kit secrets` (vault-backed); placeholders in `.env.example`, never plaintext in `.env*`.
-- Un-gated deps (git repos, URLs, vendored code): `kit triage repo &lt;target&gt;` first.
-- After a batch of edits: `kit check --category security`; halt on `fail`.
+- Secrets: `kit secrets` (vault-backed); placeholders go in `.env.example`.
+- Deploy env: `[deploy]` declares required platform key names; `kit check --category deploy` diffs remote names without reading values.
+- Deps the install gate hasn't covered (git repos, URLs, vendored code): `kit triage repo &lt;target&gt;` first.
+- After a batch of edits: `kit check --category security`; halt and surface findings on `fail`.
+- Local services you start (containers, Supabase, dev servers): `kit services add &lt;name&gt; --kind &lt;k&gt; --ref &lt;r&gt;` right after, `kit services stop &lt;name&gt;` when done.
 - Everything else: `kit --help` — the commands are self-documenting.
+- This block is kit's text, and `kit agent-config` writes it back. Put the project's own rules outside it.
 <span class="c">&lt;!-- END kit --&gt;</span></pre>
     <p>
       The block is an index, not an encyclopedia — every agent turn pays for these tokens, so
@@ -1311,7 +1317,7 @@ $ pnpm dev</pre>
       <div class="card cmd-card">
         <h3>Security gate</h3>
         <ul class="cmd-list">
-          <li><code>kit review</code><span class="d">The one-shot audit: check + design + standards + ADR as <strong>one structured verdict</strong> (<code>--json</code>) — same core as the <code>kit_review</code> MCP tool.</span></li>
+          <li><code>kit review</code><span class="d">The one-shot audit: check + design + standards + ADR + skill as <strong>one structured verdict</strong> (<code>--json</code>) — same core as the <code>kit_review</code> MCP tool.</span></li>
           <li><code>kit scan</code><span class="d">Run external scanners (snyk/trivy/grype/semgrep/osv) → one verdict; toggleable via <code>--list-delegates</code>.</span></li>
           <li><code>kit pkg</code> · <code>kit triage</code><span class="d">Vet a package before install: <code>kit pkg npm:express</code>.</span></li>
           <li><code>kit coverage</code><span class="d">Evidence maps: ASVS L2 · LLM · SSDF · Agentic &amp; MCP Top 10 (toggleable; not a compliance claim).</span></li>
