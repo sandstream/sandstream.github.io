@@ -33,7 +33,7 @@ function Music({ lang }) {
         </div>
         <div className="music-card">
           <div className="music-tag">Pop / Singer-songwriter</div>
-          <div className="music-name">Maja <em>Linden</em></div>
+          <div className="music-name">Maja <em>Lindén</em></div>
           <div className="music-desc">
             {lang === "sv"
               ? "Popmusik med singer-songwriter-känsla. Melodier som stannar kvar. Tillgänglig på Spotify och alla stora streamingtjänster."
