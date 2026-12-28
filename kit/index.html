@@ -37,7 +37,7 @@
   "description": "Deterministic, local-first developer environment manager for AI agents and humans. One command from git clone to a working dev environment; multi-vault secrets, per-CLI context lock, cross-harness memory, and a hardware-rooted Ed25519 identity. kit 5 makes it a portable, fail-closed governance layer for the agent loop — hardware-rooted identity with honest degradation, an offline-verified control plane (org-signed policy pull + keyless RFC 9421 credentials), one exec-broker enforcing a signed scope across the CLI gates and MCP runtime, and a traveling profile you can export/import to a fresh host. Strict by default (a check that could not run FAILS the gate — no false green), built on a floor you can prove and frozen, versioned CLI, config, and SDK contracts.",
   "url": "https://www.sandstre.am/kit",
   "downloadUrl": "https://www.npmjs.com/package/sandstream-kit",
-  "softwareVersion": "7.15.0",
+  "softwareVersion": "7.16.0",
   "license": "https://opensource.org/licenses/MIT",
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -407,7 +407,7 @@
     </div>
 
     <div class="pills">
-      <span class="pill accent" id="version-pill">v7.15.0</span>
+      <span class="pill accent" id="version-pill">v7.16.0</span>
       <span class="pill">MIT</span>
       <span class="pill">Node 22+</span>
       <span class="pill">macOS · Linux · Windows</span>
@@ -883,6 +883,26 @@ This repo is managed by [kit](https://github.com/sandstream/kit) (env, secrets, 
         <div class="num">[gates]</div>
         <h3>MCP shell gating and wrapped commands</h3>
         <p>Since 7.14.0, <code>gate-mcp</code> applies every rule of <code>gate-bash</code> to shell commands sent through MCP tools, and refuses merging PRs, approving deployments and arming automatic ones through Agentic Crafting Table. <code>gate-bash</code> refuses commands that disable macOS protections or write <code>/etc/sudoers(.d)</code>, keeps refused commands refused inside subshells, blocks, <code>trap</code>, <code>eval</code> and nested <code>sh -c</code>, and fixes two needless stops. macOS is unverified in CI.</p>
+      </div>
+      <div class="card">
+        <div class="num">[security]</div>
+        <h3>Grok Build terminal UI gating</h3>
+        <p>Since 7.16.0, kit's gates read hook events from Grok Build's terminal UI (<code>toolInput</code>), where commands previously passed through unchecked. The Cursor hook entry also gets a 120-second timeout; run <code>kit agent-config</code> once to add it to an existing project.</p>
+      </div>
+      <div class="card">
+        <div class="num">[insight]</div>
+        <h3><code>kit insight commands</code></h3>
+        <p>Since 7.16.0, <code>kit insight commands</code> shows which kit commands each agent ran from the local memory index (Claude Code and Codex) and names the commands that <code>CLAUDE.md</code> or <code>AGENTS.md</code> asks for and the agent never ran. Calls made by hooks are excluded, and nothing leaves the machine.</p>
+      </div>
+      <div class="card">
+        <div class="num">[upstream]</div>
+        <h3>Dependabot and Renovate visibility</h3>
+        <p>Since 7.16.0, <code>kit upstream check</code> adds an "Other packages" section showing which root package files and GitHub Actions Dependabot or Renovate covers, which nobody covers, and those bots' open pull requests (also under <code>updates</code> in <code>--json</code>).</p>
+      </div>
+      <div class="card">
+        <div class="num">[memory]</div>
+        <h3>Memory imports across 12 agents</h3>
+        <p>Since 7.16.0, all 12 supported agent environments have import adapters behind a single normalized memory import contract with explicit <code>ok</code>, <code>missing</code>, <code>unsupported</code>, <code>unreadable</code> and <code>corrupt</code> outcomes, alongside the new <code>src/memory/module.ts</code> boundary.</p>
       </div>
     </div>
   </section>
