@@ -1030,6 +1030,26 @@ This repo is managed by [kit](https://github.com/sandstream/kit) (env, secrets, 
         <h3>Every package, one publish path</h3>
         <p>All fourteen packages publish over npm trusted publishing with provenance, and none accepts a 2FA-bypass token. A package whose settings have not been read back is skipped with a warning instead of failing mid-release, and a test fails if a package is neither verified nor explicitly skipped.</p>
       </div>
+      <div class="card">
+        <div class="num">[kit init]</div>
+        <h3>A build script might deploy</h3>
+        <p><code>kit init</code> writes what the repo can prove to <code>.kit.toml</code>. A script called <code>build</code> might publish your app, so kit leaves out <code>setup.verify</code> until you supply a safe command with <code>kit init --verify</code>.</p>
+      </div>
+      <div class="card">
+        <div class="num">[MCP]</div>
+        <h3>Keep the skips, spare the agent the pass list</h3>
+        <p>Each time an agent checks a fix, <code>kit_check</code> returns the verdict, scope and every finding, including checks that did not run. The full run goes to a file. The agent can follow the path when it needs the detail without reading every passing check on every turn.</p>
+      </div>
+      <div class="card">
+        <div class="num">[release checks]</div>
+        <h3>What would stop a release?</h3>
+        <p>Follow a tag <a href="https://github.com/sandstream/kit/blob/main/docs/RELEASING.md">from commit to npm</a>. If the tag disagrees with the package version or the changelog has no entry for it, the job stops before publishing.</p>
+      </div>
+      <div class="card">
+        <div class="num">[plugin registry]</div>
+        <h3>Look up the install command by plugin name</h3>
+        <p>Try <code>kit plugin info railway</code>. The registry takes the package name and version from the official plugin’s own manifest, so you can copy a pinned npm command without guessing either.</p>
+      </div>
     </div>
   </section>
 
